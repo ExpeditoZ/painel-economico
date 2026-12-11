@@ -1,0 +1,8 @@
+node_modules
+dist
+site/public/dados
+test-results
+playwright-report
+__pycache__
+.pytest_cache
+*.tsbuildinfo

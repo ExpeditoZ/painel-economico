@@ -1,0 +1,88 @@
+name: Pipeline e site
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # todo dia às 19h de Brasília, depois da PTAX e das divulgações do dia
+  workflow_dispatch:
+    inputs:
+      reprocessar:
+        description: "Só recalcular silver e gold a partir do bronze (sem coletar)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # gravar os dados novos no repositório
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    name: Testes do pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  pipeline:
+    name: Coleta, transformação e qualidade
+    needs: testes
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Sai com código 1 se alguma verificação de qualidade falhar: nada é gravado nem publicado.
+      - name: Executar pipeline
+        run: python -m pipeline.run ${{ inputs.reprocessar && '--reprocessar' || '' }}
+      - name: Gravar dados novos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança nos dados."
+          else
+            git commit -m "dados: atualização de $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  site:
+    name: Build, testes E2E e publicação
+    needs: [testes, pipeline]
+    if: always() && needs.testes.result == 'success' && (needs.pipeline.result == 'success' || needs.pipeline.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }} # pega o commit de dados que o job anterior acabou de gravar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

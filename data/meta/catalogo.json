@@ -1,0 +1,309 @@
+{
+ "atualizado_em": "2026-12-11T14:22:43+00:00",
+ "series": [
+  {
+   "id": "selic_meta",
+   "nome": "Meta da taxa Selic",
+   "unidade": "% ao ano",
+   "periodicidade": "diaria",
+   "fonte": "Banco Central (SGS)",
+   "codigo": "432",
+   "url_fonte": "https://www3.bcb.gov.br/sgspub/ (série 432)",
+   "linhas": 9842,
+   "primeira": "2000-01-01",
+   "ultima": "2026-12-11"
+  },
+  {
+   "id": "dolar",
+   "nome": "Dólar comercial (venda)",
+   "unidade": "R$ por US$",
+   "periodicidade": "diaria",
+   "fonte": "Banco Central (SGS)",
+   "codigo": "1",
+   "url_fonte": "https://www3.bcb.gov.br/sgspub/ (série 1)",
+   "linhas": 6766,
+   "primeira": "2000-01-03",
+   "ultima": "2026-12-10"
+  },
+  {
+   "id": "ipca_mes",
+   "nome": "IPCA: variação no mês",
+   "unidade": "% no mês",
+   "periodicidade": "mensal",
+   "fonte": "Banco Central (SGS)",
+   "codigo": "433",
+   "url_fonte": "https://www3.bcb.gov.br/sgspub/ (série 433)",
+   "linhas": 323,
+   "primeira": "2000-01-01",
+   "ultima": "2026-11-01"
+  },
+  {
+   "id": "ipca_12m",
+   "nome": "IPCA: acumulado em 12 meses",
+   "unidade": "%",
+   "periodicidade": "mensal",
+   "fonte": "Banco Central (SGS)",
+   "codigo": "13522",
+   "url_fonte": "https://www3.bcb.gov.br/sgspub/ (série 13522)",
+   "linhas": 323,
+   "primeira": "2000-01-01",
+   "ultima": "2026-11-01"
+  },
+  {
+   "id": "desemprego",
+   "nome": "Taxa de desocupação (trimestre móvel)",
+   "unidade": "%",
+   "periodicidade": "mensal",
+   "fonte": "IBGE (SIDRA)",
+   "codigo": "6381/4099",
+   "url_fonte": "https://sidra.ibge.gov.br/tabela/6381",
+   "linhas": 176,
+   "primeira": "2012-03-01",
+   "ultima": "2026-10-01"
+  }
+ ],
+ "tabelas": {
+  "diario": {
+   "linhas": 6766,
+   "colunas": {
+    "data": "Dia útil com cotação do dólar",
+    "selic_meta": "Meta da Selic vigente no dia (% ao ano)",
+    "dolar": "Dólar comercial, venda (R$ por US$)"
+   }
+  },
+  "mensal": {
+   "linhas": 324,
+   "colunas": {
+    "mes": "Primeiro dia do mês",
+    "selic_meta_media": "Média diária da meta Selic no mês (% ao ano)",
+    "selic_meta_fim": "Meta Selic no último dia do mês (% ao ano)",
+    "dolar_medio": "Média do dólar nos dias úteis do mês (R$)",
+    "dolar_fim": "Dólar no último dia útil do mês (R$)",
+    "ipca_mes": "IPCA, variação no mês (%)",
+    "ipca_12m": "IPCA acumulado em 12 meses, série oficial (%)",
+    "desemprego": "Taxa de desocupação, trimestre móvel terminado no mês (%)",
+    "ipca_indice": "Número-índice do IPCA (base 100 = dez/1999), para corrigir valores",
+    "ipca_12m_calculado": "IPCA 12 meses recalculado do mensal (checagem)",
+    "juro_real": "Juro real aproximado: Selic média descontada do IPCA 12m (%)"
+   }
+  }
+ },
+ "qualidade": [
+  {
+   "verificacao": "não vazia",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "9842 linhas"
+  },
+  {
+   "verificacao": "sem valores nulos",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "0 nulos"
+  },
+  {
+   "verificacao": "datas únicas",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "0 duplicadas"
+  },
+  {
+   "verificacao": "sem datas futuras",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "0 futuras"
+  },
+  {
+   "verificacao": "valores na faixa esperada",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "mín 2.0 · máx 26.5 (aceito 0.0 a 50.0)"
+  },
+  {
+   "verificacao": "dado recente",
+   "alvo": "selic_meta",
+   "status": "ok",
+   "detalhe": "último dado em 2026-12-11 (0 dias; limite 10)"
+  },
+  {
+   "verificacao": "não vazia",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "6766 linhas"
+  },
+  {
+   "verificacao": "sem valores nulos",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "0 nulos"
+  },
+  {
+   "verificacao": "datas únicas",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "0 duplicadas"
+  },
+  {
+   "verificacao": "sem datas futuras",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "0 futuras"
+  },
+  {
+   "verificacao": "valores na faixa esperada",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "mín 1.5345 · máx 6.2086 (aceito 0.5 a 20.0)"
+  },
+  {
+   "verificacao": "dado recente",
+   "alvo": "dolar",
+   "status": "ok",
+   "detalhe": "último dado em 2026-12-10 (1 dias; limite 7)"
+  },
+  {
+   "verificacao": "não vazia",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "323 linhas"
+  },
+  {
+   "verificacao": "sem valores nulos",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "0 nulos"
+  },
+  {
+   "verificacao": "datas únicas",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "0 duplicadas"
+  },
+  {
+   "verificacao": "sem datas futuras",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "0 futuras"
+  },
+  {
+   "verificacao": "valores na faixa esperada",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "mín -0.68 · máx 3.02 (aceito -5.0 a 10.0)"
+  },
+  {
+   "verificacao": "sem meses faltando",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "0 saltos na sequência"
+  },
+  {
+   "verificacao": "dado recente",
+   "alvo": "ipca_mes",
+   "status": "ok",
+   "detalhe": "último dado em 2026-11-01 (40 dias; limite 75)"
+  },
+  {
+   "verificacao": "não vazia",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "323 linhas"
+  },
+  {
+   "verificacao": "sem valores nulos",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "0 nulos"
+  },
+  {
+   "verificacao": "datas únicas",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "0 duplicadas"
+  },
+  {
+   "verificacao": "sem datas futuras",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "0 futuras"
+  },
+  {
+   "verificacao": "valores na faixa esperada",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "mín 1.88 · máx 17.24 (aceito -5.0 a 40.0)"
+  },
+  {
+   "verificacao": "sem meses faltando",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "0 saltos na sequência"
+  },
+  {
+   "verificacao": "dado recente",
+   "alvo": "ipca_12m",
+   "status": "ok",
+   "detalhe": "último dado em 2026-11-01 (40 dias; limite 75)"
+  },
+  {
+   "verificacao": "não vazia",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "176 linhas"
+  },
+  {
+   "verificacao": "sem valores nulos",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "0 nulos"
+  },
+  {
+   "verificacao": "datas únicas",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "0 duplicadas"
+  },
+  {
+   "verificacao": "sem datas futuras",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "0 futuras"
+  },
+  {
+   "verificacao": "valores na faixa esperada",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "mín 5.1 · máx 14.9 (aceito 0.0 a 30.0)"
+  },
+  {
+   "verificacao": "sem meses faltando",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "0 saltos na sequência"
+  },
+  {
+   "verificacao": "dado recente",
+   "alvo": "desemprego",
+   "status": "ok",
+   "detalhe": "último dado em 2026-10-01 (71 dias; limite 120)"
+  },
+  {
+   "verificacao": "IPCA 12m oficial = acumulado do mensal",
+   "alvo": "mensal",
+   "status": "ok",
+   "detalhe": "312 meses comparados · maior diferença 0.0091 p.p. (tolerância 0,02)"
+  },
+  {
+   "verificacao": "um registro por mês",
+   "alvo": "mensal",
+   "status": "ok",
+   "detalhe": "0 duplicados"
+  },
+  {
+   "verificacao": "todo dia útil tem Selic vigente",
+   "alvo": "diario",
+   "status": "ok",
+   "detalhe": "0 dias sem Selic"
+  }
+ ]
+}

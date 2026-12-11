@@ -1,0 +1,30 @@
+{
+  "name": "painel-economico",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site do painel econômico: consome as tabelas gold geradas pelo pipeline Python.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dados": "node scripts/copiar-dados.mjs",
+    "dev": "npm run dados && vite",
+    "build": "npm run dados && tsc -b && vite build",
+    "preview": "vite preview --port 4180 --strictPort",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
