@@ -36,7 +36,7 @@ def gravar_bronze(dados: Path, serie: Serie, respostas: list[dict], agora: datet
 
 
 def ler_bronze(dados: Path, serie: Serie) -> list[tuple[str, float, str]]:
-    """Todas as linhas já normalizadas: (data, valor, ingerido_em)."""
+    """Todas as linhas já normalizadas, na ordem em que foram gravadas: (data, valor, ingerido_em)."""
     out: list[tuple[str, float, str]] = []
     pasta = dados / "bronze" / serie.id
     for arq in sorted(pasta.glob("*.jsonl")) if pasta.exists() else []:
@@ -60,9 +60,11 @@ def construir_silver(dados: Path, serie: Serie, hoje: date) -> int:
     destino = dados / "silver" / f"{serie.id}.parquet"
     con = duckdb.connect()
     # Inserção em bloco (listas -> unnest): muito mais rápida que inserir linha a linha.
+    # `ordem` é a posição no bronze: desempata coletas gravadas no mesmo segundo (vale a última gravada).
     datas, valores, ingeridos = (list(c) for c in zip(*linhas)) if linhas else ([], [], [])
     con.execute(
-        "CREATE TABLE bruto AS SELECT unnest($d::VARCHAR[])::DATE AS data, unnest($v::DOUBLE[]) AS valor, unnest($i::VARCHAR[])::TIMESTAMPTZ AS ingerido_em",
+        """CREATE TABLE bruto AS SELECT unnest($d::VARCHAR[])::DATE AS data, unnest($v::DOUBLE[]) AS valor,
+                  unnest($i::VARCHAR[])::TIMESTAMPTZ AS ingerido_em, unnest(range(len($d::VARCHAR[]))) AS ordem""",
         {"d": datas, "v": valores, "i": ingeridos},
     )
     con.execute(
@@ -71,7 +73,7 @@ def construir_silver(dados: Path, serie: Serie, hoje: date) -> int:
             SELECT data, valor, ingerido_em
             FROM bruto
             WHERE data <= DATE '{hoje.isoformat()}' AND data >= DATE '{serie.inicio}'
-            QUALIFY row_number() OVER (PARTITION BY data ORDER BY ingerido_em DESC) = 1
+            QUALIFY row_number() OVER (PARTITION BY data ORDER BY ingerido_em DESC, ordem DESC) = 1
             ORDER BY data
         ) TO '{destino.as_posix()}' (FORMAT parquet, COMPRESSION zstd)
         """
