@@ -1,5 +1,62 @@
 [
  {
+  "inicio": "2026-12-11T14:30:36+00:00",
+  "duracao_s": 4.41,
+  "modo": "coleta",
+  "status": "ok",
+  "series": {
+   "selic_meta": {
+    "requisicoes": 1,
+    "registros_recebidos": 16,
+    "desde": "2026-11-26",
+    "linhas": 9842,
+    "novas": 0,
+    "ultima": "2026-12-11"
+   },
+   "dolar": {
+    "requisicoes": 1,
+    "registros_recebidos": 12,
+    "desde": "2026-11-25",
+    "linhas": 6766,
+    "novas": 0,
+    "ultima": "2026-12-10"
+   },
+   "ipca_mes": {
+    "requisicoes": 1,
+    "registros_recebidos": 5,
+    "desde": "2026-07-24",
+    "linhas": 323,
+    "novas": 0,
+    "ultima": "2026-11-01"
+   },
+   "ipca_12m": {
+    "requisicoes": 1,
+    "registros_recebidos": 5,
+    "desde": "2026-07-24",
+    "linhas": 323,
+    "novas": 0,
+    "ultima": "2026-11-01"
+   },
+   "desemprego": {
+    "requisicoes": 1,
+    "registros_recebidos": 176,
+    "desde": "2026-06-23",
+    "linhas": 176,
+    "novas": 0,
+    "ultima": "2026-10-01"
+   }
+  },
+  "gold": {
+   "diario": 6766,
+   "mensal": 324
+  },
+  "qualidade": {
+   "ok": 36,
+   "avisos": 0,
+   "erros": 0
+  }
+ },
+ {
   "inicio": "2026-12-11T14:22:43+00:00",
   "duracao_s": 42.41,
   "modo": "coleta",
