@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-13T09:25:53+00:00",
+ "atualizado_em": "2026-12-14T09:49:51+00:00",
  "series": [
   {
    "id": "selic_meta",
@@ -9,9 +9,9 @@
    "fonte": "Banco Central (SGS)",
    "codigo": "432",
    "url_fonte": "https://www3.bcb.gov.br/sgspub/ (série 432)",
-   "linhas": 9844,
+   "linhas": 9845,
    "primeira": "2000-01-01",
-   "ultima": "2026-12-13"
+   "ultima": "2026-12-14"
   },
   {
    "id": "dolar",
@@ -93,7 +93,7 @@
    "verificacao": "não vazia",
    "alvo": "selic_meta",
    "status": "ok",
-   "detalhe": "9844 linhas"
+   "detalhe": "9845 linhas"
   },
   {
    "verificacao": "sem valores nulos",
@@ -123,7 +123,7 @@
    "verificacao": "dado recente",
    "alvo": "selic_meta",
    "status": "ok",
-   "detalhe": "último dado em 2026-12-13 (0 dias; limite 10)"
+   "detalhe": "último dado em 2026-12-14 (0 dias; limite 10)"
   },
   {
    "verificacao": "não vazia",
@@ -159,7 +159,7 @@
    "verificacao": "dado recente",
    "alvo": "dolar",
    "status": "ok",
-   "detalhe": "último dado em 2026-12-11 (2 dias; limite 7)"
+   "detalhe": "último dado em 2026-12-11 (3 dias; limite 7)"
   },
   {
    "verificacao": "não vazia",
@@ -201,7 +201,7 @@
    "verificacao": "dado recente",
    "alvo": "ipca_mes",
    "status": "ok",
-   "detalhe": "último dado em 2026-11-01 (42 dias; limite 75)"
+   "detalhe": "último dado em 2026-11-01 (43 dias; limite 75)"
   },
   {
    "verificacao": "não vazia",
@@ -243,7 +243,7 @@
    "verificacao": "dado recente",
    "alvo": "ipca_12m",
    "status": "ok",
-   "detalhe": "último dado em 2026-11-01 (42 dias; limite 75)"
+   "detalhe": "último dado em 2026-11-01 (43 dias; limite 75)"
   },
   {
    "verificacao": "não vazia",
@@ -285,7 +285,7 @@
    "verificacao": "dado recente",
    "alvo": "desemprego",
    "status": "ok",
-   "detalhe": "último dado em 2026-10-01 (73 dias; limite 120)"
+   "detalhe": "último dado em 2026-10-01 (74 dias; limite 120)"
   },
   {
    "verificacao": "IPCA 12m oficial = acumulado do mensal",
